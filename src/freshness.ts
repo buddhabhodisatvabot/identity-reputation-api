@@ -1,0 +1,1 @@
+const CACHE=new Map();const STALE_MS=60_000;export const recordFetch=k=>CACHE.set(k,Date.now());export function getFreshness(k){const ts=CACHE.get(k)??Date.now();const s=Date.now()-ts;return{last_updated:new Date(ts).toISOString(),staleness_ms:s,confidence:Math.round(Math.max(0.2,1-s/120_000)*100)/100};}export const isStale=k=>!CACHE.has(k)||Date.now()-CACHE.get(k)>STALE_MS;
